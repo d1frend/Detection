@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # --- Сервис Базы Данных ---
   db:
@@ -37,18 +35,21 @@ services:
       db:
         condition: service_healthy # Ждем, пока база полностью загрузится
 
-  # --- Сервис ML (Добавим позже, пока закомментирован) ---
+  # --- Сервис ML (Детекция и трекинг) ---
   ml_service:
     build: ./ml_service
     container_name: abandoned_ml
     restart: always
     volumes:
       - ./ml_service:/app
+      # Раскомментируйте следующую строку, если хотите использовать локальное видео
+      # - ./videos:/app/videos
     environment:
       BACKEND_URL: http://backend:8000
-      RTSP_URL: "video.mp4" # Имя файла внутри контейнера
+      RTSP_URL: ${RTSP_URL}
     depends_on:
-      - backend
+      backend:
+        condition: service_started
 
 
 volumes:

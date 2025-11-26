@@ -101,14 +101,17 @@ class TrackedObject:
         self.flagged_left = False  # Флаг, что мы уже отправили уведомление
 
 
-def run(model_path="weights/yolo11n.pt", target_fps=10):
-    # Если весов нет, скачиваем (стандартное поведение YOLO)
-    if not os.path.exists(model_path):
-        print(f"Веса не найдены по пути {model_path}, используем 'yolo11n.pt' (скачается автоматически)")
-        model_path = "yolo11n.pt"
-
-    print("Загрузка модели...")
-    model = YOLO(model_path)
+def run(model_path="yolo11n.pt", target_fps=10):
+    # Используем стандартную модель YOLO, которая скачается автоматически при первом запуске
+    print(f"Загрузка модели {model_path}...")
+    try:
+        model = YOLO(model_path)
+        print(f"✅ Модель {model_path} успешно загружена")
+    except Exception as e:
+        print(f"❌ Ошибка загрузки модели: {e}")
+        print("Попытка загрузить модель yolov8n.pt...")
+        model = YOLO("yolov8n.pt")
+        print("✅ Модель yolov8n.pt успешно загружена")
 
     # Пытаемся открыть видеопоток
     print(f"Открытие источника видео: {VIDEO_SOURCE}")

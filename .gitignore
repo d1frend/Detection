@@ -1,19 +1,49 @@
-# Секреты
+# Environment
 .env
 
-# Python мусор
+# Python
 __pycache__/
-*.pyc
-.venv/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
 venv/
 env/
+ENV/
 
-# Данные базы (чтобы не затереть данные при клонировании)
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Database
+*.db
+*.sqlite
 postgres_data/
-events.db
 
-# Большие файлы (их лучше передавать отдельно или качать скриптом)
-*.mp4
-*.MOV
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ML Models & Data
 weights/
 *.pt
+*.pth
+*.mp4
+*.avi
+*.mov
+data/
+datasets/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

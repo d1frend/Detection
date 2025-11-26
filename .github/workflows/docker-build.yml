@@ -1,0 +1,33 @@
+name: Docker Build Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+    
+    - name: Build Backend
+      run: |
+        cd backend
+        docker build -t abandoned-backend:test .
+    
+    - name: Build ML Service
+      run: |
+        cd ml_service
+        docker build -t abandoned-ml:test .
+    
+    - name: Test docker-compose config
+      run: |
+        docker-compose config
+
